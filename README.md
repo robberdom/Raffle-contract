@@ -1,66 +1,144 @@
-## Foundry
+# 🎲 Foundry FundMe / Raffle Smart Contract
 
-**Foundry is a blazing fast, portable and modular toolkit for Ethereum application development written in Rust.**
+## Overview
 
-Foundry consists of:
+This project is a Solidity-based **decentralized raffle system** built with [Foundry](https://book.getfoundry.sh/).
+It uses **Chainlink VRF v2.5** for provably fair randomness and **Chainlink Automation** to automate winner selection.
 
--   **Forge**: Ethereum testing framework (like Truffle, Hardhat and DappTools).
--   **Cast**: Swiss army knife for interacting with EVM smart contracts, sending transactions and getting chain data.
--   **Anvil**: Local Ethereum node, akin to Ganache, Hardhat Network.
--   **Chisel**: Fast, utilitarian, and verbose solidity REPL.
+The raffle contract allows players to:
 
-## Documentation
+* Enter by paying an **entrance fee** (ETH).
+* Wait until a set **time interval** passes.
+* Have a **random winner** chosen automatically by Chainlink VRF.
 
-https://book.getfoundry.sh/
+This repo follows best practices for Web3 development:
 
-## Usage
+* Local development with **Anvil**.
+* Unit & integration tests with **Forge**.
+* Deployment & configuration scripts.
+* CI/CD ready with GitHub Actions.
 
-### Build
+---
 
-```shell
-$ forge build
+## ✨ Features
+
+* ✅ Trustless raffle mechanism.
+* 🎰 Randomness powered by Chainlink VRF.
+* ⏱️ Automation via Chainlink Keepers (Automation).
+* 🔒 Configurable for **Sepolia** and **local Anvil** networks.
+* 🧪 Comprehensive tests with Foundry.
+* ⚡ Easy deployment scripts (`forge script`).
+
+---
+
+## 📂 Project Structure
+
+```
+├── src/
+│   ├── Raffle.sol              # Main raffle contract
+│
+├── script/
+│   ├── DeployRaffle.s.sol      # Deployment script
+│   ├── HelperConfig.s.sol      # Network configuration
+│   ├── FundSubscription.s.sol  # Script to fund VRF subscription
+│   └── interactions.s.sol      # Post-deploy interactions
+│
+├── test/
+│   ├── unit/                   # Unit tests
+│   ├── integration/            # Integration tests
+│   └── mocks/                  # Mock contracts (VRF, LinkToken)
+│
+├── broadcast/                  # Deployment artifacts
+├── foundry.toml                 # Foundry config
+└── Makefile                     # Useful commands
 ```
 
-### Test
+---
 
-```shell
-$ forge test
+## ⚡ Quickstart
+
+### 1. Install Foundry
+
+```bash
+curl -L https://foundry.paradigm.xyz | bash
+foundryup
 ```
 
-### Format
+### 2. Clone the repo
 
-```shell
-$ forge fmt
+```bash
+git clone https://github.com/robberdom/.....
+cd sample-raffle-contract
+forge install
 ```
 
-### Gas Snapshots
+### 3. Setup environment
 
-```shell
-$ forge snapshot
+Create a `.env` file:
+
+```bash
+SEPOLIA_RPC_URL="https://eth-sepolia.g.alchemy.com/v2/YOUR_KEY"
+ETHERSCAN_API_KEY="your_api_key"
 ```
 
-### Anvil
+### 4. Run tests
 
-```shell
-$ anvil
+```bash
+forge test
 ```
 
-### Deploy
+or fork Sepolia:
 
-```shell
-$ forge script script/Counter.s.sol:CounterScript --rpc-url <your_rpc_url> --private-key <your_private_key>
+```bash
+forge test --fork-url $SEPOLIA_RPC_URL
 ```
 
-### Cast
+### 5. Deploy
 
-```shell
-$ cast <subcommand>
+Local (Anvil):
+
+```bash
+make deploy
 ```
 
-### Help
+Sepolia:
 
-```shell
-$ forge --help
-$ anvil --help
-$ cast --help
+```bash
+forge script script/DeployRaffle.s.sol:DeployRaffle \
+  --rpc-url $SEPOLIA_RPC_URL \
+  --account defaultKey \
+  --broadcast --verify
 ```
+
+---
+
+## 🛠️ Tools & Tech
+
+* [Solidity ^0.8.19](https://soliditylang.org/)
+* [Foundry](https://book.getfoundry.sh/) (Forge + Cast + Anvil)
+* [Chainlink VRF](https://docs.chain.link/vrf)
+* [Chainlink Automation](https://docs.chain.link/chainlink-automation)
+* [Sepolia Testnet](https://sepolia.dev/)
+
+---
+
+## 🤝 Contributing
+
+Pull requests are welcome! For major changes, open an issue first to discuss what you’d like to improve.
+
+---
+
+## 📜 License
+
+[MIT](LICENSE)
+
+---
+
+## 👨‍💻 Author
+
+**robberdom**
+
+* GitHub: [robberdom](https://github.com/robberdom)
+* Email: [robberdom@gmail.com](mailto:robberdom@gmail.com)
+
+
